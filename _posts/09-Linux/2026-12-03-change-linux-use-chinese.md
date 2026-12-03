@@ -1,5 +1,5 @@
 ---
-title: "Git 指令系统整理"
+title: "如何修改 Linux 系统的语言和输入法"
 date: 2026-11-09 11:25:00 +0800
 categories: [Linux, 修改语言]
 tags: [Linux]
