@@ -1,6 +1,6 @@
 ---
 title: "如何修改 Linux 系统的语言和输入法"
-date: 2026-11-09 11:25:00 +0800
+date: 2026-12-03 11:25:00 +0800
 categories: [Linux, 修改语言]
 tags: [Linux]
 description: 如何修改 Linux 系统的语言和输入法
