@@ -1,7 +1,7 @@
 ---
 title: "OVS的network构建"
 date: 2026-12-04 13:46:00 +0800
-categories: [OVS, 编译启动]
+categories: [OVS, network构建]
 tags: [OVS]
 description: 这一篇文章主要介绍了如何在Linux系统上编译和启动OVS（Open vSwitch）。
 mermaid: true
