@@ -32,7 +32,7 @@ ovs-ctl start
 sudo ovs-vsctl show                 # 查看 OVS 配置，能输出 Open_vSwitch 就说明服务正常
 ```
 
-(/assets/img/ovs-sample-network/ovs-sample-network-1.png)
+![示例一](/assets/img/ovs-sample-network/ovs-sample-network-1.png)
 
 首先建立一个 OVS 网桥 br0。
 
@@ -42,7 +42,7 @@ sudo ip link set br0 up             # 拉起网桥的本地接口，不 up 端�
 sudo ovs-vsctl show                 # 确认 br0 已建好、端口状态正常
 ```
 
-(/assets/img/ovs-sample-network/ovs-sample-network-2.png)
+![示例二](/assets/img/ovs-sample-network/ovs-sample-network-2.png)
 
 造两台主机并接入 OVS 网桥 br0。
 
@@ -59,7 +59,7 @@ sudo ip link set ovs1 up                                   # 拉起 ovs1，端�
 sudo ip link set ovs2 up                                   # 拉起 ovs2
 ```
 
-(/assets/img/ovs-sample-network/ovs-sample-network-3.png)
+![示例三](/assets/img/ovs-sample-network/ovs-sample-network-3.png)
 
 将架构配置好后，就开始给主机配置IP地址。
 
@@ -72,7 +72,7 @@ sudo ip netns exec h2 ip addr add 10.0.0.2/24 dev veth2    # 给 h2 配 IP 10.0.
 sudo ip netns exec h2 ip link set veth2 up                 # 拉起 h2 的网卡
 ```
 
-(/assets/img/ovs-sample-network/ovs-sample-network-4.png)
+![示例四](/assets/img/ovs-sample-network/ovs-sample-network-4.png)
 
 验证是否连通
 
@@ -80,7 +80,7 @@ sudo ip netns exec h2 ip link set veth2 up                 # 拉起 h2 的网卡
 sudo ip netns exec h1 ping -c 3 10.0.0.2      # 在 h1 内 ping h2，通即说明 OVS 二层转发成功
 ```
 
-(/assets/img/ovs-sample-network/ovs-sample-network-5.png)
+![示例五](/assets/img/ovs-sample-network/ovs-sample-network-5.png)
 
 使用流表控制转发
 
@@ -92,7 +92,7 @@ sudo ovs-ofctl add-flow br0 "priority=0,actions=NORMAL"    # del-flows清空后�
 sudo ip netns exec h1 ping -c 2 10.0.0.2                   # 再 ping，验证已恢复通
 ```
 
-(/assets/img/ovs-sample-network/ovs-sample-network-6.png)
+![示例六](/assets/img/ovs-sample-network/ovs-sample-network-6.png)
 
 OVS的主机可以使用VLAN（虚拟局域网）来进行隔离
 
@@ -104,7 +104,7 @@ sudo ovs-vsctl set port ovs2 tag=10                        # 把 ovs2 也改成 
 sudo ip netns exec h1 ping -c 2 10.0.0.2                   # 同一 VLAN，应当通
 ```
 
-(/assets/img/ovs-sample-network/ovs-sample-network-7.png)
+![示例七](/assets/img/ovs-sample-network/ovs-sample-network-7.png)
 
 清理环境
 
